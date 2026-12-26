@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск лучшей цены — MWS TaskForce</title>
+<style>
+:root{
+  --const-typography-family-wide:"MTS Wide",sans-serif;
+  --const-typography-family-text:"MTS Text",sans-serif;
+  --const-palette-greyscale-000:#FFFFFF; --const-palette-greyscale-100:#F2F3F7;
+  --const-palette-greyscale-200:#E2E5EB; --const-palette-greyscale-300:#BBC1C7;
+  --const-palette-greyscale-400:#969FA8; --const-palette-greyscale-500:#626C77;
+  --const-palette-greyscale-600:#434A51; --const-palette-greyscale-700:#2C3135;
+  --const-palette-greyscale-800:#1D2023;
+  --const-spacing-01:0px; --const-spacing-02:2px; --const-spacing-03:4px; --const-spacing-04:8px;
+  --const-spacing-05:12px; --const-spacing-06:16px; --const-spacing-07:20px; --const-spacing-08:24px;
+  --const-spacing-09:32px; --const-spacing-10:36px; --const-spacing-11:40px; --const-spacing-12:48px;
+  --const-spacing-13:64px; --const-spacing-14:80px;
+  --const-radius-01:8px; --const-radius-02:12px; --const-radius-03:16px; --const-radius-04:20px;
+  --const-radius-05:24px; --const-radius-06:32px;
+  --const-shadow-01:0 1px 2px rgba(29,32,35,.06),0 1px 8px rgba(29,32,35,.04);
+  --const-shadow-02:0 2px 8px rgba(29,32,35,.08);
+  --const-shadow-03:0 4px 16px rgba(29,32,35,.10);
+  --const-shadow-05:0 16px 48px rgba(29,32,35,.24);
+
+  --sys-background-primary:#FFFFFF;
+  --sys-background-secondary:#F2F3F7;
+  --sys-background-secondaryElevated:#FFFFFF;
+  --sys-background-stroke:#E2E5EB;
+  --sys-background-overlay:rgba(29,32,35,.56);
+  --sys-background-modal:#FFFFFF;
+  --sys-background-inverted:#1D2023;
+  --sys-text-primary:#1D2023; --sys-text-secondary:#434A51; --sys-text-tertiary:#626C77;
+  --sys-text-inverted:#FFFFFF; --sys-text-primaryLink:#0150CE;
+  --sys-text-positiveStrong:#0E8A62; --sys-text-warningStrong:#B58900;
+  --sys-text-negativeStrong:#D42B1E; --sys-text-activeStrong:#0150CE;
+  --sys-text-highlightStrong:#9747FF;
+  --sys-background-activeSoft:rgba(1,80,206,.10); --sys-background-positiveSoft:rgba(14,138,98,.10);
+  --sys-background-warningSoft:rgba(181,137,0,.12); --sys-background-negativeSoft:rgba(212,43,30,.10);
+  --sys-background-highlightSoft:rgba(151,71,255,.12);
+  --sys-controls-primaryActive:#FF0032; --sys-controls-secondaryActive:#E2E5EB;
+  --sys-controls-hoverPrimary:#D10029;
+  --sys-accent-active:#0150CE; --sys-accent-positive:#0E8A62;
+  --sys-accent-warning:#F1C000; --sys-accent-negative:#F95721; --sys-accent-highlight:#9747FF;
+  --sys-brand-MTSRed:#FF0032;
+  --sys-ecosystemBackground-AI:linear-gradient(135deg,#9747FF 0%,#0150CE 55%,#0097FD 100%);
+  --sys-ecosystemText-AI:linear-gradient(90deg,#9747FF,#0150CE);
+}
+[data-theme="dark"]{
+  --sys-background-primary:#1D2023;
+  --sys-background-secondary:#2C3135;
+  --sys-background-secondaryElevated:#2C3135;
+  --sys-background-stroke:#434A51;
+  --sys-background-overlay:rgba(0,0,0,.66);
+  --sys-background-modal:#2C3135;
+  --sys-background-inverted:#FFFFFF;
+  --sys-text-primary:#F2F3F7; --sys-text-secondary:#BBC1C7; --sys-text-tertiary:#969FA8;
+  --sys-text-inverted:#1D2023; --sys-text-primaryLink:#66A3FF;
+  --sys-text-positiveStrong:#3DD598; --sys-text-warningStrong:#F1C000;
+  --sys-text-negativeStrong:#FF6B5E; --sys-text-activeStrong:#66A3FF;
+  --sys-text-highlightStrong:#B18AFF;
+  --sys-background-activeSoft:rgba(102,163,255,.14); --sys-background-positiveSoft:rgba(61,213,152,.14);
+  --sys-background-warningSoft:rgba(241,192,0,.14); --sys-background-negativeSoft:rgba(255,107,94,.14);
+  --sys-background-highlightSoft:rgba(177,138,255,.16);
+  --sys-controls-secondaryActive:#434A51;
+  --sys-accent-active:#66A3FF; --sys-accent-positive:#3DD598;
+  --sys-accent-warning:#F1C000; --sys-accent-negative:#FF6B5E; --sys-accent-highlight:#B18AFF;
+  --sys-ecosystemText-AI:linear-gradient(90deg,#B18AFF,#66A3FF);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sys-background-primary);color:var(--sys-text-primary);
+  font-family:var(--const-typography-family-text);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--const-typography-family-wide);font-weight:600}
+button{font-family:inherit}
+input{font-family:inherit}
+
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:var(--const-spacing-05);
+  padding:var(--const-spacing-05) var(--const-spacing-08);
+  background:var(--sys-background-primary);border-bottom:1px solid var(--sys-background-stroke)}
+.brand{display:flex;align-items:center;gap:var(--const-spacing-04);font-family:var(--const-typography-family-wide);
+  font-weight:600;font-size:1.05rem}
+.brand-mark{width:34px;height:34px;border-radius:var(--const-radius-01);background:var(--sys-brand-MTSRed);
+  color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex:none}
+.brand .ai{background:var(--sys-ecosystemText-AI);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topbar-spacer{flex:1}
+.snapshot-date{color:var(--sys-text-tertiary);font-size:.82rem;text-align:right;line-height:1.35}
+.theme-btn{display:flex;align-items:center;gap:var(--const-spacing-03);cursor:pointer;
+  border:1px solid var(--sys-background-stroke);background:var(--sys-background-secondaryElevated);
+  color:var(--sys-text-primary);border-radius:var(--const-radius-05);padding:var(--const-spacing-04) var(--const-spacing-06);
+  font-size:.9rem;box-shadow:var(--const-shadow-01)}
+.theme-btn:hover{background:var(--sys-background-secondary)}
+.theme-btn .ico{font-size:1rem;line-height:1}
+
+.page{max-width:1160px;margin:0 auto;padding:var(--const-spacing-09) var(--const-spacing-08) var(--const-spacing-13)}
+.hero{margin-bottom:var(--const-spacing-08)}
+.hero .eyebrow{color:var(--sys-text-tertiary);text-transform:uppercase;letter-spacing:.08em;
+  font-size:.78rem;font-weight:600;margin:0 0 var(--const-spacing-04)}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0 0 var(--const-spacing-05);line-height:1.2}
+.hero h1 .ai{background:var(--sys-ecosystemText-AI);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--sys-text-secondary);max-width:66ch;margin:0}
+
+.searchbar{display:flex;gap:var(--const-spacing-04);margin:var(--const-spacing-07) 0 var(--const-spacing-08)}
+.search-input{flex:1;padding:var(--const-spacing-06);font-size:1.05rem;
+  border:1px solid var(--sys-background-stroke);border-radius:var(--const-radius-03);
+  background:var(--sys-background-primary);color:var(--sys-text-primary)}
+.search-input:focus{outline:2px solid var(--sys-accent-active);outline-offset:-1px}
+.search-btn{padding:var(--const-spacing-06) var(--const-spacing-08);font-size:1rem;font-weight:600;cursor:pointer;
+  border:none;border-radius:var(--const-radius-03);background:var(--sys-controls-primaryActive);color:#FFFFFF}
+.search-btn:hover{background:var(--sys-controls-hoverPrimary)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--const-spacing-08);align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+
+.tabs{display:flex;gap:var(--const-spacing-03);margin-bottom:var(--const-spacing-06);
+  background:var(--sys-background-secondary);padding:var(--const-spacing-03);border-radius:var(--const-radius-03)}
+.tab{flex:1;border:none;cursor:pointer;border-radius:var(--const-radius-02);
+  padding:var(--const-spacing-04) var(--const-spacing-06);font-size:.95rem;font-weight:600;
+  background:transparent;color:var(--sys-text-secondary);transition:background .15s,color .15s}
+.tab:hover{color:var(--sys-text-primary)}
+.tab.active{background:var(--sys-background-primary);color:var(--sys-text-primary);box-shadow:var(--const-shadow-01)}
+
+.card{background:var(--sys-background-secondaryElevated);border:1px solid var(--sys-background-stroke);
+  border-radius:var(--const-radius-04);padding:var(--const-spacing-07);box-shadow:var(--const-shadow-01);
+  margin-bottom:var(--const-spacing-08);overflow-x:auto}
+.card h2{margin:0 0 var(--const-spacing-03);font-size:1.15rem}
+.card .sub{color:var(--sys-text-tertiary);font-size:.9rem;margin:0 0 var(--const-spacing-06)}
+
+.price-table{width:100%;border-collapse:collapse;min-width:820px}
+.price-table th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--sys-text-tertiary);font-weight:600;padding:var(--const-spacing-04) var(--const-spacing-04);
+  border-bottom:1px solid var(--sys-background-stroke);white-space:nowrap}
+.price-table td{padding:var(--const-spacing-05) var(--const-spacing-04);
+  border-bottom:1px solid var(--sys-background-stroke);vertical-align:middle}
+.price-table tr:last-child td{border-bottom:none}
+.plat-name{font-weight:600}
+.plat-name a{color:var(--sys-text-primaryLink);text-decoration:none}
+.plat-name a:hover{text-decoration:underline}
+.plat-desc{color:var(--sys-text-tertiary);font-size:.8rem;margin-top:var(--const-spacing-02);max-width:30ch}
+.seller-cell{color:var(--sys-text-secondary);font-size:.88rem}
+.money{font-family:var(--const-typography-family-wide);font-weight:600;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.money.unknown{color:var(--sys-text-tertiary);font-weight:400;font-family:var(--const-typography-family-text)}
+.money.best{color:var(--sys-text-positiveStrong)}
+.stock-cell{font-size:.88rem;color:var(--sys-text-secondary);white-space:nowrap}
+.date-cell{font-size:.8rem;color:var(--sys-text-tertiary);white-space:nowrap}
+.trophy{display:inline-block;padding:var(--const-spacing-02) var(--const-spacing-04);
+  border-radius:var(--const-radius-05);background:var(--sys-background-positiveSoft);
+  color:var(--sys-text-positiveStrong);font-weight:600;font-size:.75rem;margin-left:var(--const-spacing-03)}
+.flag{display:block;color:var(--sys-text-warningStrong);font-size:.78rem;margin-top:var(--const-spacing-02);
+  max-width:32ch}
+
+.product-card{background:var(--sys-background-secondaryElevated);border:1px solid var(--sys-background-stroke);
+  border-radius:var(--const-radius-04);padding:var(--const-spacing-07);box-shadow:var(--const-shadow-01);
+  position:sticky;top:84px}
+.product-img{width:100%;aspect-ratio:1/1;border-radius:var(--const-radius-03);
+  background:var(--sys-ecosystemBackground-AI);display:flex;align-items:center;justify-content:center;
+  font-size:4rem;margin-bottom:var(--const-spacing-06)}
+.product-img img{width:100%;height:100%;object-fit:contain;border-radius:var(--const-radius-03)}
+.product-card h2{margin:0 0 var(--const-spacing-03);font-size:1.2rem}
+.product-card .cond{color:var(--sys-text-tertiary);font-size:.85rem;margin:0 0 var(--const-spacing-06)}
+.rec-block{border-top:1px solid var(--sys-background-stroke);padding-top:var(--const-spacing-05);
+  margin-top:var(--const-spacing-05)}
+.rec-block .rec-title{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--sys-text-tertiary);font-weight:600;margin-bottom:var(--const-spacing-02)}
+.rec-block .rec-text{font-size:.9rem;color:var(--sys-text-secondary);margin:0 0 var(--const-spacing-05)}
+.rec-block .rec-text b{color:var(--sys-text-primary)}
+
+.stats-block{background:var(--sys-background-secondary);border-radius:var(--const-radius-03);
+  padding:var(--const-spacing-05) var(--const-spacing-06);margin-top:var(--const-spacing-05);
+  font-size:.85rem;color:var(--sys-text-secondary)}
+.stats-block b{color:var(--sys-text-primary)}
+
+.empty{display:none;text-align:center;padding:var(--const-spacing-12) var(--const-spacing-06);
+  color:var(--sys-text-secondary)}
+.empty .big{font-size:2rem;margin-bottom:var(--const-spacing-04)}
+.empty code{background:var(--sys-background-secondary);padding:var(--const-spacing-02) var(--const-spacing-04);
+  border-radius:var(--const-radius-01);font-size:.9rem}
+
+.notes{margin-top:var(--const-spacing-08);color:var(--sys-text-tertiary);font-size:.85rem;
+  display:flex;flex-direction:column;gap:var(--const-spacing-03)}
+.notes b{color:var(--sys-text-secondary)}
+
+.footer{margin-top:var(--const-spacing-10);padding-top:var(--const-spacing-06);
+  border-top:1px solid var(--sys-background-stroke);color:var(--sys-text-tertiary);font-size:.82rem}
+
+@media (max-width:760px){
+  .page{padding:var(--const-spacing-07) var(--const-spacing-05) var(--const-spacing-12)}
+  .searchbar{flex-direction:column}
+  .snapshot-date{display:none}
+  .product-card{position:static}
+}
+@media print{
+  .topbar,.tabs,.theme-btn,.searchbar{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">М</span><span>MWS <span class="ai">TaskForce</span></span></div>
+  <div class="topbar-spacer"></div>
+  <div class="snapshot-date">Цены собраны:<br><b id="snapshotDate">—</b></div>
+  <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false">
+    <span class="ico" id="themeIco">🌙</span><span id="themeLabel">Тёмная тема</span>
+  </button>
+</header>
+<main class="page">
+  <section class="hero">
+    <p class="eyebrow">MWS TaskForce · Поиск лучшей цены</p>
+    <h1>Поисковик <span class="ai">лучшей цены</span> на товар</h1>
+    <p>Сравнение цен по российским и глобальным площадкам: цена, доставка, итоговая стоимость,
+      наличие и рекомендация. Поиск работает по снапшоту цен, собранному агентом MWS TaskForce.</p>
+  </section>
+
+  <div class="searchbar" role="search">
+    <input class="search-input" id="searchInput" type="search" placeholder="Введите название товара, например: Sony WH-1000XM5"
+      aria-label="Название товара" autocomplete="off">
+    <button class="search-btn" id="searchBtn" type="button">Найти цену</button>
+  </div>
+
+  <div class="layout">
+    <section>
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="tabAll" role="tab" aria-selected="true" type="button">Все</button>
+        <button class="tab" id="tabRU" role="tab" aria-selected="false" type="button">Россия (₽)</button>
+        <button class="tab" id="tabGLOBAL" role="tab" aria-selected="false" type="button">Глобально ($/€)</button>
+      </div>
+
+      <div class="card" id="resultsCard" hidden>
+        <h2 id="resultsTitle">Сравнение цен</h2>
+        <p class="sub" id="resultsSub"></p>
+        <table class="price-table" id="resultsTable">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Площадка</th>
+              <th>Продавец</th>
+              <th>Цена</th>
+              <th>Доставка</th>
+              <th>Итого</th>
+              <th>Наличие</th>
+              <th>Дата</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="empty" id="emptyState">
+        <div class="big">🔍</div>
+        <p><b id="emptyTitle">Товар не найден в снапшоте цен</b></p>
+        <p id="emptyText">Такой товар пока не собран. Попросите агента MWS TaskForce найти и добавить его:
+          «найди лучшую цену на &lt;товар&gt; и добавь на страницу поисковика».</p>
+        <p>Доступные товары в снапшоте: <span id="availableProducts"></span></p>
+      </div>
+    </section>
+
+    <aside class="product-card" id="productCard" hidden>
+      <div class="product-img" id="productImg"><span>🎧</span></div>
+      <h2 id="productName">—</h2>
+      <p class="cond" id="productCond"></p>
+      <div class="rec-block">
+        <p class="rec-title">🏆 Лучшая цена</p>
+        <p class="rec-text" id="recBest"></p>
+      </div>
+      <div class="rec-block">
+        <p class="rec-title">⚡ Быстрее всех</p>
+        <p class="rec-text" id="recFastest"></p>
+      </div>
+      <div class="rec-block">
+        <p class="rec-title">🏪 Надёжнее всех</p>
+        <p class="rec-text" id="recTrusted"></p>
+      </div>
+      <div class="stats-block" id="statsBlock"></div>
+    </aside>
+  </div>
+
+  <div class="notes">
+    <div><b>Итоговая стоимость</b> = цена товара + доставка (налоги не включены — зависят от региона).</div>
+    <div><b>Цены устаревают.</b> Всегда сверяйте актуальную цену на странице площадки перед покупкой.</div>
+    <div>Снапшот цен собирает агент MWS TaskForce (навык «поиск-лучшей-цены»); обновление — по запросу или автопилотом.</div>
+  </div>
+
+  <footer class="footer">
+    Поисковик цен MWS TaskForce · данные из открытых источников (снапшот встроен в страницу).
+    Рекомендации носят справочный характер и не заменяют ваше решение о покупке.
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+var PRICES = {"updated_at":"2026-12-26T17:30:00+03:00","collected_by":"MWS TaskForce агент, веб-поиск (DuckDuckGo) + открытые источники (tehnocena.ru, re-store.ru, idealo.de)","products":[{"id":"sony-wh-1000xm5","name":"Наушники Sony WH-1000XM5","query":"Sony WH-1000XM5","image":null,"listings":[{"rank":1,"region":"RU","platform":"AppleAvenue","seller":"AppleAvenue","condition":"новый","price":20950,"currency":"RUB","shipping":0,"total":20950,"delivery":"уточняется у продавца","stock":"В наличии","rating":"авторизованный реселлер","url":"https://tehnocena.ru/p/sony-wh-1000xm5/","source":"tehnocena.ru — агрегатор цен (обновлено 1 час назад)","source_date":"2026-12-26","flags":[]},{"rank":2,"region":"RU","platform":"BigGeek","seller":"BigGeek","condition":"новый","price":22490,"currency":"RUB","shipping":0,"total":22490,"delivery":"уточняется у продавца","stock":"В наличии","rating":"сетевой магазин техники","url":"https://tehnocena.ru/p/sony-wh-1000xm5/","source":"tehnocena.ru — агрегатор цен","source_date":"2026-12-26","flags":["скидка: было 24 990 ₽"]},{"rank":3,"region":"RU","platform":"iPoint","seller":"iPoint","condition":"новый","price":24990,"currency":"RUB","shipping":0,"total":24990,"delivery":"уточняется у продавца","stock":"Наличие уточняйте","rating":"сетевой магазин техники","url":"https://tehnocena.ru/p/sony-wh-1000xm5/","source":"tehnocena.ru — агрегатор цен","source_date":"2026-12-26","flags":[]},{"rank":4,"region":"RU","platform":"re-store.ru","seller":"re-store (официальный магазин Sony)","condition":"новый","price":24990,"currency":"RUB","shipping":0,"total":24990,"delivery":"доставка по РФ","stock":"В наличии","rating":"официальный ритейлер","url":"https://re-store.ru/catalog/WH-1000XM5-SM/","source":"поисковая выдача DuckDuckGo (сниппет магазина)","source_date":"2026-12-26","flags":["вариант: серебристый; чёрный — 28 990 ₽"]},{"rank":5,"region":"RU","platform":"ИгроРай","seller":"ИгроРай","condition":"новый","price":26230,"currency":"RUB","shipping":0,"total":26230,"delivery":"уточняется у продавца","stock":"В наличии","rating":"сетевой магазин","url":"https://tehnocena.ru/p/sony-wh-1000xm5/","source":"tehnocena.ru — агрегатор цен","source_date":"2026-12-26","flags":["скидка: было 32 790 ₽"]},{"rank":6,"region":"RU","platform":"Аудиомания","seller":"Аудиомания","condition":"новый","price":26990,"currency":"RUB","shipping":0,"total":26990,"delivery":"уточняется у продавца","stock":"В наличии","rating":"крупный аудио-ритейлер","url":"https://tehnocena.ru/p/sony-wh-1000xm5/","source":"tehnocena.ru — агрегатор цен","source_date":"2026-12-26","flags":[]},{"rank":7,"region":"RU","platform":"re-store.ru","seller":"re-store (официальный магазин Sony)","condition":"новый","price":28990,"currency":"RUB","shipping":0,"total":28990,"delivery":"доставка по РФ","stock":"В наличии","rating":"официальный ритейлер","url":"https://re-store.ru/catalog/YT000032670/","source":"поисковая выдача DuckDuckGo (сниппет магазина)","source_date":"2026-12-26","flags":["вариант: чёрный"]},{"rank":8,"region":"RU","platform":"Ozon","seller":"—","condition":"новый","price":null,"currency":"RUB","shipping":null,"total":null,"delivery":"—","stock":"уточняется","rating":"маркетплейс","url":"https://www.ozon.ru/category/naushniki-sony-wh1000xm5/","source":"поисковая выдача DuckDuckGo","source_date":"2026-12-26","flags":["цена уточняется — страница рендерится скриптами"]},{"rank":9,"region":"RU","platform":"Wildberries","seller":"—","condition":"новый","price":null,"currency":"RUB","shipping":null,"total":null,"delivery":"—","stock":"уточняется","rating":"маркетплейс","url":"https://www.wildberries.ru/catalog/1923450896/detail.aspx","source":"поисковая выдача DuckDuckGo","source_date":"2026-12-26","flags":["цена уточняется — страница рендерится скриптами"]},{"rank":10,"region":"RU","platform":"Яндекс.Маркет","seller":"—","condition":"новый","price":null,"currency":"RUB","shipping":null,"total":null,"delivery":"—","stock":"уточняется","rating":"агрегатор","url":"https://market.yandex.ru/category/naushniki-sony-wh-1000xm5","source":"поисковая выдача DuckDuckGo","source_date":"2026-12-26","flags":["цена уточняется — страница рендерится скриптами"]},{"rank":11,"region":"RU","platform":"DNS","seller":"—","condition":"новый","price":null,"currency":"RUB","shipping":null,"total":null,"delivery":"—","stock":"уточняется","rating":"сеть магазинов электроники","url":"https://www.dns-shop.ru/product/189ecc3c070aed20/besprovodnyeprovodnye-nausniki-sony-wh-1000xm5-cernyj-2023/","source":"поисковая выдача DuckDuckGo","source_date":"2026-12-26","flags":["цена уточняется — страница рендерится скриптами"]},{"rank":12,"region":"RU","platform":"М.Видео","seller":"—","condition":"новый","price":null,"currency":"RUB","shipping":null,"total":null,"delivery":"—","stock":"уточняется","rating":"крупный ритейлер","url":"https://www.mvideo.ru/naushniki-54/naushniki-3967/f/collection_top=sony-wh-1000xm5/","source":"поисковая выдача DuckDuckGo","source_date":"2026-12-26","flags":["цена уточняется — страница рендерится скриптами"]},{"rank":13,"region":"RU","platform":"Avito","seller":"частные продавцы и магазины","condition":"новый / б-у","price":2750,"currency":"RUB","shipping":null,"total":null,"delivery":"—","stock":"946 объявлений","rating":"объявления частных лиц","url":"https://www.avito.ru/all/audio_i_video/naushniki-ASgBAgICAUSIAtRO/category-sony-wh-1000xm5","source":"поисковая выдача DuckDuckGo (сниппет Avito)","source_date":"2026-12-26","flags":["⚠️ от 2 750 ₽ — объявления частных лиц, риск подделок и б/у; не сравнивать напрямую с новыми"]},{"rank":1,"region":"GLOBAL","platform":"idealo.de (агрегатор, Германия)","seller":"магазины-партнёры idealo","condition":"новый","price":193.99,"currency":"EUR","shipping":null,"total":null,"delivery":"—","stock":"В наличии (несколько магазинов)","rating":"крупнейший ценовой агрегатор DE","url":"https://www.idealo.de/preisvergleich/OffersOfProduct/201949755-wh-1000xm5-sony.html","source":"поисковая выдача DuckDuckGo (сниппет idealo)","source_date":"2026-12-26","flags":["цена «от», доставка по Германии не включена"]},{"rank":2,"region":"GLOBAL","platform":"Sony Direct (Certified Refurbished)","seller":"Sony","condition":"восстановленный (официально)","price":269.99,"currency":"USD","shipping":0,"total":269.99,"delivery":"2 дня","stock":"В наличии","rating":"производитель","url":"https://electronics.sony.com/","source":"sonusgearflow.com — price tracker","source_date":"2026-12-24","flags":["восстановленный, гарантия 1 год"]},{"rank":3,"region":"GLOBAL","platform":"Woot (Amazon)","seller":"Woot","condition":"новый","price":299.0,"currency":"USD","shipping":0,"total":299.0,"delivery":"—","stock":"акция","rating":"дочерний магазин Amazon","url":"https://www.woot.com/","source":"laptopmag.com — обзор акции","source_date":"2026-12-24","flags":["акционная цена, MSRP $399.99"]},{"rank":4,"region":"GLOBAL","platform":"Amazon","seller":"Amazon","condition":"новый","price":299.99,"currency":"USD","shipping":0,"total":299.99,"delivery":"1–2 дня (Prime)","stock":"В наличии","rating":"крупнейший ритейлер","url":"https://www.amazon.com/sony-wh1000xm5/s?k=sony+wh1000xm5","source":"soundguys.com — обзор акции","source_date":"2026-12-24","flags":["акционная цена, −$100 от регулярной"]},{"rank":5,"region":"GLOBAL","platform":"Best Buy","seller":"Best Buy","condition":"новый","price":null,"currency":"USD","shipping":null,"total":null,"delivery":"—","stock":"уточняется","rating":"крупный ритейлер, Price Match Guarantee","url":"https://www.bestbuy.com/product/sony-wh-1000xm5-wireless-noise-cancelling-over-the-ear-headphones-black/J7XSRH5CXG","source":"поисковая выдача DuckDuckGo","source_date":"2026-12-26","flags":["цена уточняется — сайт блокирует автоматический сбор"]},{"rank":6,"region":"GLOBAL","platform":"Walmart","seller":"Walmart","condition":"новый","price":null,"currency":"USD","shipping":null,"total":null,"delivery":"—","stock":"уточняется","rating":"крупный ритейлер","url":"https://www.walmart.com/ip/Sony-WH-1000XM5-Bluetooth-Wireless-Noise-Canceling-Headphones-Blue/3323306909","source":"поисковая выдача DuckDuckGo","source_date":"2026-12-26","flags":["цена уточняется — сайт блокирует автоматический сбор"]}],"stats":{"ru_min":20950,"ru_max":28990,"ru_median":24990,"ru_note":"Россия, новые (tehnocena.ru, 26.12.2026): минимум 20 950 ₽ (AppleAvenue), максимум 28 990 ₽ (re-store, чёрный). История цены: минимум 18 950 ₽ держался 2–24 декабря, сейчас 20 950 ₽ — на 10% выше средней за месяц. Avito (от 2 750 ₽) — частные объявления, в статистику не входят.","global_note":"Глобально: idealo.de — от €193.99 (26.12.2026); Sony Direct восстановленный — $269.99, Woot — $299, Amazon — $299.99 (24.12.2026). MSRP $349.99–399.99 (США); справочно: Япония ¥38 500, Германия €329, Канада CAD 429.99, Австралия AUD 549."},"recommendation":{"best":"Россия: AppleAvenue — 20 950 ₽ (tehnocena.ru, 26.12.2026). Официально: re-store, серебристый — 24 990 ₽. Глобально: idealo.de — от €193.99; Amazon/Woot — ~$299 (−25% от MSRP).","fastest":"Россия: Ozon/Wildberries (цена уточняется на странице). Глобально: Amazon Prime — 1–2 дня ($299.99).","trusted":"Россия: re-store — официальный магазин Sony (24 990–28 990 ₽). Глобально: Sony Direct — восстановленные $269.99 с гарантией 1 год."}}]};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmtMoney(v, cur){
+  if(v === null || v === undefined){ return "уточняется"; }
+  var sym = cur === "RUB" ? "₽" : (cur === "USD" ? "$" : (cur === "EUR" ? "€" : cur));
+  var num = Math.round(v).toLocaleString("ru-RU").replace(/\u00a0/g,"\u202f");
+  return sym === "$" || sym === "€" ? sym + num : num + "\u202f" + sym;
+}
+function fmtDate(iso){
+  if(!iso){ return "—"; }
+  var m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? m[3] + "." + m[2] + "." + m[1] : iso;
+}
+function fmtDateTime(iso){
+  if(!iso){ return "—"; }
+  var m = iso.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  return m ? m[3] + "." + m[2] + "." + m[1] + " " + m[4] + ":" + m[5] : iso;
+}
+
+var state = { query: "", tab: "ALL", product: null };
+
+function normalize(s){
+  return String(s).toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9]+/g," ").trim();
+}
+
+function findProduct(q){
+  var nq = normalize(q);
+  if(!nq){ return null; }
+  var products = PRICES.products || [];
+  var best = null, bestScore = 0;
+  products.forEach(function(p){
+    var cand = [p.name, p.query, p.id].map(normalize);
+    var score = 0;
+    cand.forEach(function(c){
+      if(!c){ return; }
+      if(c === nq){ score = Math.max(score, 100); }
+      else if(c.indexOf(nq) !== -1){ score = Math.max(score, 60 + nq.length / c.length * 20); }
+      else {
+        var words = nq.split(" ").filter(function(w){ return w.length > 1; });
+        var hit = 0;
+        words.forEach(function(w){ if(c.indexOf(w) !== -1){ hit++; } });
+        if(hit > 0){ score = Math.max(score, hit / Math.max(words.length,1) * 50); }
+      }
+    });
+    if(score > bestScore){ bestScore = score; best = p; }
+  });
+  return bestScore >= 40 ? best : null;
+}
+
+function listingRow(l, idx, bestTotal){
+  var isBest = bestTotal !== null && l.total !== null && l.total === bestTotal;
+  var flags = (l.flags || []).map(function(f){ return '<span class="flag">⚠️ ' + esc(f) + "</span>"; }).join("");
+  var platCell = '<div class="plat-name">' + (l.url ? '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.platform) + "</a>" : esc(l.platform)) +
+    (isBest ? '<span class="trophy">🏆 лучшая</span>' : "") + "</div>" +
+    '<div class="plat-desc">' + esc(l.condition || "") + (l.region === "GLOBAL" ? "" : "") + "</div>";
+  return "<tr>" +
+    "<td>" + (idx + 1) + "</td>" +
+    "<td>" + platCell + "</td>" +
+    '<td class="seller-cell">' + esc(l.seller || "—") + "</td>" +
+    '<td class="money' + (l.price === null ? " unknown" : "") + '">' + fmtMoney(l.price, l.currency) + "</td>" +
+    '<td class="money' + (l.shipping === null || l.shipping === undefined ? " unknown" : "") + '">' +
+      (l.shipping === 0 ? "бесплатно" : fmtMoney(l.shipping, l.currency)) + "</td>" +
+    '<td class="money' + (l.total === null ? " unknown" : (isBest ? " best" : "")) + '">' + fmtMoney(l.total, l.currency) + "</td>" +
+    '<td class="stock-cell">' + esc(l.stock || "—") + "</td>" +
+    '<td class="date-cell">' + fmtDate(l.source_date) + "</td>" +
+    "</tr>" +
+    (flags ? '<tr><td></td><td colspan="7" style="padding-top:0">' + flags + "</td></tr>" : "");
+}
+
+function render(){
+  var p = state.product;
+  $("resultsCard").hidden = !p;
+  $("productCard").hidden = !p;
+  $("emptyState").style.display = p ? "none" : "block";
+  if(!p){
+    $("emptyTitle").textContent = state.query ? "Товар не найден в снапшоте цен" : "Введите название товара";
+    var names = (PRICES.products || []).map(function(x){ return x.name; }).join(", ");
+    $("availableProducts").textContent = names || "—";
+    return;
+  }
+
+  var listings = (p.listings || []).filter(function(l){
+    if(state.tab === "ALL"){ return true; }
+    return l.region === state.tab;
+  });
+  var withTotal = listings.filter(function(l){ return l.total !== null && l.total !== undefined; });
+  var bestTotal = withTotal.length ? Math.min.apply(null, withTotal.map(function(l){ return l.total; })) : null;
+
+  var ru = listings.filter(function(l){ return l.region === "RU"; }).length;
+  var gl = listings.filter(function(l){ return l.region === "GLOBAL"; }).length;
+  $("resultsTitle").textContent = "Сравнение цен: " + p.name;
+  $("resultsSub").textContent = "Предложений: " + listings.length + " (Россия: " + ru + " · Глобально: " + gl + ")" +
+    " · Источники и дата сбора указаны по каждому предложению";
+
+  var html = "";
+  listings.forEach(function(l, i){ html += listingRow(l, i, bestTotal); });
+  $("resultsBody").innerHTML = html;
+
+  var img = $("productImg");
+  if(p.image){
+    img.innerHTML = '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" onerror="this.parentNode.innerHTML=\'<span>🎧</span>\'">';
+  }else{
+    img.innerHTML = "<span>🎧</span>";
+  }
+  $("productName").textContent = p.name;
+  $("productCond").textContent = "Состояние: новый (если не указано иное в строке)";
+  $("recBest").innerHTML = esc(p.recommendation && p.recommendation.best || "—");
+  $("recFastest").innerHTML = esc(p.recommendation && p.recommendation.fastest || "—");
+  $("recTrusted").innerHTML = esc(p.recommendation && p.recommendation.trusted || "—");
+
+  var stats = p.stats || {};
+  var statHtml = "";
+  if(stats.ru_min){
+    statHtml += "<div>🇷🇺 Мин: <b>" + fmtMoney(stats.ru_min, "RUB") + "</b> · Медиана: <b>" +
+      fmtMoney(stats.ru_median, "RUB") + "</b> · Макс: <b>" + fmtMoney(stats.ru_max, "RUB") + "</b></div>";
+  }
+  if(stats.ru_note){ statHtml += "<div style='margin-top:4px'>" + esc(stats.ru_note) + "</div>"; }
+  if(stats.global_note){ statHtml += "<div style='margin-top:6px'>🌍 " + esc(stats.global_note) + "</div>"; }
+  $("statsBlock").innerHTML = statHtml || "<div>Статистика не собрана</div>";
+}
+
+function setTab(tab){
+  state.tab = tab;
+  [["tabAll","ALL"],["tabRU","RU"],["tabGLOBAL","GLOBAL"]].forEach(function(pair){
+    var active = tab === pair[1];
+    $(pair[0]).classList.toggle("active", active);
+    $(pair[0]).setAttribute("aria-selected", active ? "true" : "false");
+  });
+  render();
+}
+
+function doSearch(){
+  var q = $("searchInput").value.trim();
+  state.query = q;
+  state.product = findProduct(q);
+  render();
+}
+
+function setTheme(theme){
+  document.documentElement.setAttribute("data-theme", theme);
+  var dark = theme === "dark";
+  $("themeIco").textContent = dark ? "☀️" : "🌙";
+  $("themeLabel").textContent = dark ? "Светлая тема" : "Тёмная тема";
+  $("themeToggle").setAttribute("aria-pressed", dark ? "true" : "false");
+  try{ localStorage.setItem("taskforce-price-theme", theme); }catch(e){}
+}
+
+function init(){
+  $("snapshotDate").textContent = fmtDateTime(PRICES.updated_at);
+
+  $("tabAll").addEventListener("click", function(){ setTab("ALL"); });
+  $("tabRU").addEventListener("click", function(){ setTab("RU"); });
+  $("tabGLOBAL").addEventListener("click", function(){ setTab("GLOBAL"); });
+
+  $("searchBtn").addEventListener("click", doSearch);
+  $("searchInput").addEventListener("keydown", function(e){ if(e.key === "Enter"){ doSearch(); } });
+  $("searchInput").addEventListener("input", function(){
+    if(!this.value.trim() && state.product){ state.query = ""; state.product = null; render(); }
+  });
+
+  $("themeToggle").addEventListener("click", function(){
+    setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  var saved = null;
+  try{ saved = localStorage.getItem("taskforce-price-theme"); }catch(e){}
+  if(saved !== "light" && saved !== "dark"){
+    saved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  setTheme(saved);
+
+  var q = "";
+  try{
+    q = new URLSearchParams(window.location.search).get("q") || "";
+  }catch(e){}
+  var first = (PRICES.products && PRICES.products.length) ? PRICES.products[0] : null;
+  if(q){
+    $("searchInput").value = q;
+    state.query = q;
+    state.product = findProduct(q) || first;
+  }else if(first){
+    $("searchInput").value = first.query || first.name;
+    state.query = first.query || first.name;
+    state.product = first;
+  }
+  setTab("ALL");
+}
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", init);
+}else{
+  init();
+}
+})();
+</script>
+</body>
+</html>
