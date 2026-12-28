@@ -109,6 +109,23 @@ input{font-family:inherit}
   border:none;border-radius:var(--const-radius-03);background:var(--sys-controls-primaryActive);color:#FFFFFF}
 .search-btn:hover{background:var(--sys-controls-hoverPrimary)}
 
+.tf-panel{margin-top:var(--const-spacing-06);padding:var(--const-spacing-06);
+  border:1px solid var(--sys-background-stroke);border-radius:var(--const-radius-03);
+  background:var(--sys-background-secondary);text-align:left}
+.tf-panel .tf-title{font-weight:700;margin:0 0 var(--const-spacing-03)}
+.tf-request{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;
+  padding:var(--const-spacing-04);margin:0 0 var(--const-spacing-04);white-space:pre-wrap;word-break:break-word;
+  border:1px dashed var(--sys-background-stroke);border-radius:var(--const-radius-02);
+  background:var(--sys-background-primary);color:var(--sys-text-primary)}
+.tf-actions{display:flex;gap:var(--const-spacing-03);flex-wrap:wrap}
+.tf-btn{padding:var(--const-spacing-04) var(--const-spacing-06);font-size:.9rem;font-weight:600;cursor:pointer;
+  border:1px solid var(--sys-background-stroke);border-radius:var(--const-radius-03);
+  background:var(--sys-controls-primaryActive);color:#FFFFFF;text-decoration:none;display:inline-block}
+.tf-btn:hover{background:var(--sys-controls-hoverPrimary)}
+.tf-btn.ghost{background:var(--sys-background-primary);color:var(--sys-text-primary)}
+.tf-btn.ghost:hover{background:var(--sys-background-secondary)}
+.tf-note{color:var(--sys-text-tertiary);font-size:.85rem;margin:var(--const-spacing-04) 0 0}
+
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--const-spacing-08);align-items:start}
 @media (max-width:900px){.layout{grid-template-columns:1fr}}
 
@@ -215,7 +232,7 @@ input{font-family:inherit}
   <div class="searchbar" role="search">
     <input class="search-input" id="searchInput" type="search" placeholder="Введите название товара, например: Sony WH-1000XM5"
       aria-label="Название товара" autocomplete="off">
-    <button class="search-btn" id="searchBtn" type="button">Найти цену</button>
+    <button class="search-btn" id="searchBtn" type="button">Найти товар</button>
   </div>
 
   <div class="layout">
@@ -249,9 +266,18 @@ input{font-family:inherit}
       <div class="empty" id="emptyState">
         <div class="big">🔍</div>
         <p><b id="emptyTitle">Товар не найден в снапшоте цен</b></p>
-        <p id="emptyText">Такой товар пока не собран. Попросите агента MWS TaskForce найти и добавить его:
-          «найди лучшую цену на &lt;товар&gt; и добавь на страницу поисковика».</p>
+        <p id="emptyText">Такой товар пока не собран в снапшот. Запустите поиск цен через MWS TaskForce — панель ниже.</p>
         <p>Доступные товары в снапшоте: <span id="availableProducts"></span></p>
+        <div class="tf-panel" id="tfPanel" hidden>
+          <p class="tf-title">🚀 Запустить поиск цен через Taskforce</p>
+          <div class="tf-request" id="tfRequest"></div>
+          <div class="tf-actions">
+            <button class="tf-btn" id="tfCopyBtn" type="button">Скопировать запрос</button>
+            <a class="tf-btn ghost" id="tfOpenLink" href="https://taskforce.mws.ru/ai-tg-kochelkov" target="_blank" rel="noopener noreferrer">Открыть Taskforce</a>
+          </div>
+          <p class="tf-note">Вставьте скопированный запрос в задачу AIT-769 «навык поиска лучшей цены на товар» (комментарием) или в новую задачу.
+            Агент соберёт цены по российским и глобальным площадкам, обновит снапшот — и товар появится на этой странице.</p>
+        </div>
       </div>
     </section>
 
@@ -362,6 +388,27 @@ function listingRow(l, idx, bestTotal){
     (flags ? '<tr><td></td><td colspan="7" style="padding-top:0">' + flags + "</td></tr>" : "");
 }
 
+function buildTfRequest(q){
+  return "Найди лучшую цену на: " + q + ".\n" +
+    "Собери текущие цены по российским и глобальным площадкам по навыку «поиск-лучшей-цены» " +
+    "(каждое предложение с источником и датой), обнови prices.json и страницу поисковика " +
+    "(nextmers/ai-workforce/docs/index.html), добавь товар в снапшот.";
+}
+
+function copyText(text, btn, okLabel){
+  function done(){ var old = btn.textContent; btn.textContent = okLabel; setTimeout(function(){ btn.textContent = old; }, 2500); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  }else{ fallback(); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+
 function render(){
   var p = state.product;
   $("resultsCard").hidden = !p;
@@ -371,6 +418,9 @@ function render(){
     $("emptyTitle").textContent = state.query ? "Товар не найден в снапшоте цен" : "Введите название товара";
     var names = (PRICES.products || []).map(function(x){ return x.name; }).join(", ");
     $("availableProducts").textContent = names || "—";
+    var showTf = !!state.query;
+    $("tfPanel").hidden = !showTf;
+    if(showTf){ $("tfRequest").textContent = buildTfRequest(state.query); }
     return;
   }
 
@@ -451,6 +501,10 @@ function init(){
   $("searchInput").addEventListener("keydown", function(e){ if(e.key === "Enter"){ doSearch(); } });
   $("searchInput").addEventListener("input", function(){
     if(!this.value.trim() && state.product){ state.query = ""; state.product = null; render(); }
+  });
+
+  $("tfCopyBtn").addEventListener("click", function(){
+    copyText($("tfRequest").textContent, $("tfCopyBtn"), "Скопировано ✓");
   });
 
   $("themeToggle").addEventListener("click", function(){
